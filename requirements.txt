@@ -1,0 +1,5 @@
+aiohttp==3.14.5
+pyytlounge==3.6.0
+segno==1.6.6
+yt-dlp
+certifi; sys_platform == "darwin"

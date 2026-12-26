@@ -1,0 +1,19 @@
+@font-face { font-family: "Sofia Sans"; src: url(fonts/sofia-sans.woff2) format("woff2"); font-weight: 400 800; }
+@font-face { font-family: Poster; src: url(fonts/sofia-sans-extra-condensed.woff2) format("woff2"); font-weight: 600 900; }
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+/* White on purpose: this one gets printed. */
+body { margin: 0; background: #fff; color: #3a0f16; font-family: "Sofia Sans", sans-serif; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+/* Spanish pages wait for es.js, so the English original never flashes by. */
+[lang="es"]:not(.translated) body { visibility: hidden; }
+main { width: 210mm; height: 296mm; margin: 0 auto; padding: 14mm 16mm; display: flex; flex-direction: column; }
+p, h1 { margin: 0; }
+.brand { font-size: 20pt; font-weight: 700; }
+h1 { font: 900 86pt/.9 Poster, sans-serif; text-transform: uppercase; margin-top: 3mm; white-space: nowrap; }
+.band { margin-top: 5mm; padding: 2mm 5mm 3mm; background: #c93a22; color: #fff4dc; font-size: 25pt; font-weight: 700; }
+img { width: 146mm; height: 146mm; margin: 5mm auto 0; }
+.steps { font-size: 21pt; font-weight: 600; line-height: 1.25; margin-top: 3mm; }
+.wifi { font-size: 13pt; line-height: 1.4; margin-top: auto; }
+#url { display: block; }
+#print { position: fixed; top: 16px; right: 16px; min-height: 48px; padding: 0 20px; border: 0; background: #3a0f16; color: #fff4dc; font: 800 1rem "Sofia Sans", sans-serif; cursor: pointer; }
+@media print { #print { display: none; } }

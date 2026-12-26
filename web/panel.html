@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#efa820">
+<title>Rocola Casera: host panel</title>
+<link rel="icon" href="/web/icon.png">
+<link rel="stylesheet" href="/web/style.css">
+<link rel="stylesheet" href="/web/panel.css">
+</head>
+<body class="panel">
+<header>
+  <h1>Rocola Casera</h1>
+  <p id="party" class="party"></p>
+  <div class="tv-status">
+    <span id="tv" role="status"></span>
+    <button id="change" class="link" hidden>Change TV</button>
+    <button id="language" class="link"></button>
+  </div>
+</header>
+
+<main>
+  <div>
+    <section id="connect" class="connect" aria-labelledby="connect-title" hidden>
+      <div>
+        <h2 id="connect-title"></h2>
+        <p id="searching">It connects by itself in a few seconds. If you use a different TV now, link it.</p>
+        <ol id="steps">
+          <li>On the TV, open YouTube.</li>
+          <li>Go to Settings and choose “Link with TV code”.</li>
+          <li>Type the numbers you see on the screen here.</li>
+        </ol>
+        <div id="tv-actions">
+          <button id="another" class="secondary"></button>
+          <button id="unlink" class="link">Remove this TV</button>
+        </div>
+      </div>
+      <div class="set">
+        <p id="screen">Open YouTube on this TV</p>
+        <form id="link">
+          <label for="code">TV code</label>
+          <input id="code" inputmode="numeric" autocomplete="off" maxlength="24" placeholder="000 000 000 000" required>
+          <button class="primary">Link</button>
+        </form>
+      </div>
+    </section>
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+
+    <section id="now" aria-label="Now playing">
+      <div id="playing"></div>
+      <div id="progress" hidden>
+        <progress id="bar" max="1" value="0" aria-label="Song progress"></progress>
+        <span id="time"></span>
+      </div>
+      <div id="controls" hidden>
+        <button id="skip" class="primary"></button>
+        <button id="pause" class="secondary"></button>
+      </div>
+    </section>
+
+    <section id="up-next" class="up-next" aria-labelledby="waiting-title">
+      <h2 id="waiting-title">Up next</h2>
+      <ol id="waiting" class="songs queue"></ol>
+    </section>
+  </div>
+
+  <aside>
+    <section class="invite" aria-labelledby="qr-title">
+      <h2 id="qr-title">Pick a song</h2>
+      <img src="/qr.svg" alt="QR code for guests">
+      <p id="url"></p>
+    </section>
+    <div class="options">
+      <a href="/sheet" target="_blank">Print the QR sheet</a>
+      <a href="/" target="_blank">Pick a song from here</a>
+      <details id="my-phone">
+        <summary>Control from my phone</summary>
+        <img id="my-qr" alt="Private QR code for the host">
+        <p class="note">For your eyes only: anyone who scans it can skip and remove songs.</p>
+      </details>
+      <details>
+        <summary>Settings</summary>
+        <form id="settings">
+          <label for="s-party">Party name</label>
+          <input id="s-party" name="party" maxlength="40" placeholder="Party at our place" autocomplete="off">
+          <label for="s-tv">What you call the TV</label>
+          <input id="s-tv" name="tv" maxlength="30" placeholder="the living room TV" autocomplete="off">
+          <label for="s-language">Language</label>
+          <select id="s-language" name="language">
+            <option value="auto">Same as each phone</option>
+            <option value="en">English</option>
+            <option value="es">Español</option>
+          </select>
+          <label for="s-person">Songs waiting per person</label>
+          <input id="s-person" name="per_person" type="number" min="1" max="20" required>
+          <label for="s-minutes">Longest song, in minutes</label>
+          <input id="s-minutes" name="minutes" type="number" min="1" max="60" required>
+          <button class="secondary">Save settings</button>
+          <p id="saved" role="status"></p>
+        </form>
+      </details>
+      <button id="quit">Turn off Rocola Casera</button>
+    </div>
+  </aside>
+</main>
+<script src="/web/es.js"></script>
+<script src="/web/common.js"></script>
+<script src="/web/panel.js"></script>
+</body>
+</html>

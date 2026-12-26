@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c93a22">
+<title>Rocola Casera</title>
+<link rel="icon" href="/web/icon.png">
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body class="guest">
+<header>
+  <h1>Rocola Casera</h1>
+  <p id="party" class="party"></p>
+  <button id="rename" class="link" hidden></button>
+</header>
+
+<main>
+  <div>
+    <div class="ask">
+      <form id="sign-in" hidden>
+        <label for="name">What's your name?</label>
+        <p class="note">It shows next to your song.</p>
+        <div class="row">
+          <input id="name" maxlength="24" autocomplete="given-name" enterkeyhint="done" required>
+          <button class="primary">Enter</button>
+        </div>
+      </form>
+      <form id="search" role="search" hidden>
+        <label for="query">What do you want to hear?</label>
+        <div class="row">
+          <input id="query" type="search" maxlength="100" placeholder="Song or artist" autocomplete="off" enterkeyhint="search" required>
+          <button class="primary">Search</button>
+        </div>
+      </form>
+      <div class="disc"></div>
+    </div>
+    <p id="alert" class="alert" role="status" hidden></p>
+    <div class="found">
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+      <p id="turn" class="turn"></p>
+      <ul id="results" class="songs"></ul>
+    </div>
+  </div>
+
+  <section class="line" aria-labelledby="waiting-title">
+    <h2 id="waiting-title">Up next</h2>
+    <p id="turns" class="note turns">We take turns: each person's songs alternate with everyone else's.</p>
+    <ol id="waiting" class="songs queue"></ol>
+    <div id="first"></div>
+  </section>
+</main>
+
+<section id="now-bar" class="now-bar" aria-labelledby="playing-title">
+  <div>
+    <h2 id="playing-title">Playing on the TV</h2>
+    <div id="playing"></div>
+  </div>
+  <div id="controls" hidden>
+    <button id="pause"></button>
+    <button id="skip"></button>
+  </div>
+</section>
+<script src="/web/es.js"></script>
+<script src="/web/common.js"></script>
+<script src="/web/guest.js"></script>
+</body>
+</html>

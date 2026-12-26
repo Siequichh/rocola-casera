@@ -1,0 +1,65 @@
+# Push a tag such as v1.0.0 to build the Windows and Mac apps and publish them as a release.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            file: Rocola-Casera-Windows.exe
+          - os: macos-latest
+            file: Rocola-Casera-Mac-Apple-Silicon.zip
+          - os: macos-15-intel
+            file: Rocola-Casera-Mac-Intel.zip
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt pyinstaller pillow
+      - run: python -m unittest
+      - name: Build the app
+        run: |
+          onefile=$([ "$RUNNER_OS" = Windows ] && echo --onefile || true)
+          pyinstaller --noconfirm --windowed $onefile --name "Rocola Casera" --icon web/icon.png --add-data web:web server.py
+      - name: Check that it opens
+        run: |
+          app="dist/Rocola Casera.exe"
+          [ "$RUNNER_OS" = Windows ] || app="dist/Rocola Casera.app/Contents/MacOS/Rocola Casera"
+          "$app" --no-browser &
+          curl --retry 30 --retry-delay 2 --retry-all-errors -sf http://127.0.0.1:3000/ | grep -q "Rocola Casera"
+      - name: Package
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then cp "dist/Rocola Casera.exe" "${{ matrix.file }}"
+          else ditto -c -k --keepParent "dist/Rocola Casera.app" "${{ matrix.file }}"; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.file }}
+          path: ${{ matrix.file }}
+
+  publish:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+      - run: gh release create "$GITHUB_REF_NAME" Rocola-Casera-* --repo "$GITHUB_REPOSITORY" --title "Rocola Casera $GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
