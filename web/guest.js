@@ -84,6 +84,7 @@ function nowPlaying(song) {
 function render(s) {
   const tv = s.settings.tv || t('the TV');
   $('party').textContent = s.settings.party;
+  $('to-panel').hidden = !s.host;
   $('playing-title').textContent = t('Playing on {}', tv);
   const alert = s.connected ? skippedNotice(s.skipped)
     : t('Not connected to {} yet. Go ahead and pick: your song will be saved.', tv);

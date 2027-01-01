@@ -85,6 +85,7 @@ input::placeholder { color: #7a4a3c; opacity: 1; }
 .guest header .party { flex: 1; font-size: 1rem; }
 .guest header .party, .now-bar h2 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #rename { margin-left: auto; }
+#to-panel { display: flex; align-items: center; color: inherit; }
 .ask { padding: 18px var(--side) 24px; }
 .ask label { display: block; font-size: clamp(3.4rem, 17vw, 4.6rem); line-height: .96; margin-bottom: 12px; text-wrap: balance; }
 .ask .note { margin: -4px 0 12px; }
@@ -119,6 +120,10 @@ input::placeholder { color: #7a4a3c; opacity: 1; }
 .now-bar button { width: 48px; min-height: 48px; padding: 0; background: none; color: var(--paper); }
 .now-bar #skip { background: var(--ground); color: var(--ink); }
 
+/* No room for the party name next to the host's link */
+@media (max-width: 39.99rem) {
+  .guest .party:has(~ #to-panel:not([hidden])) { display: none; }
+}
 /* Phone on its side: every line counts */
 @media (max-height: 26rem) {
   .now-bar h2 { display: none; }

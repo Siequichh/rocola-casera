@@ -279,7 +279,7 @@ async def enter_as_host(req):
     throttle(req, "host", 10, 60)
     if not secrets.compare_digest(req.match_info["key"].encode(), req.app[KEY].encode()):
         raise web.HTTPNotFound()
-    resp = web.Response(status=302, headers={"Location": "/panel" if "panel" in req.query else "/"})
+    resp = web.Response(status=302, headers={"Location": "/panel"})
     resp.set_cookie("host", req.app[KEY], max_age=30 * 86400, httponly=True, samesite="Lax")
     return resp
 
@@ -444,7 +444,7 @@ async def main():
     if not key_file.exists():
         key_file.write_text(secrets.token_urlsafe(12))
     key = key_file.read_text().strip()
-    panel = f"http://127.0.0.1:{args.port}/host/{key}?panel"
+    panel = f"http://127.0.0.1:{args.port}/host/{key}"
     if already_running(args.port):
         if not args.no_browser:
             webbrowser.open(panel)

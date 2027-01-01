@@ -62,8 +62,8 @@ to 1. It only plays the videos: microphones and scoring are up to you.
 ## When someone picks a terrible song
 
 - **On the computer:** press "Skip to the next song" in the panel.
-- **On your phone:** open "Control from my phone" in the panel and scan that private QR code. Don't share it: anyone who
-  has it can skip and remove songs.
+- **On your phone:** open "Control from my phone" in the panel and scan that private QR code. Your phone opens the same
+  panel, and the "Panel" link brings you back from the song page. Don't share it: anyone who has it controls everything.
 
 ## Settings
 

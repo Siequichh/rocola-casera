@@ -270,7 +270,7 @@ class Web(unittest.IsolatedAsyncioTestCase):
         for path in ("/panel", "/host-qr.svg"):
             self.assertEqual((await self.guest.get(path)).status, 403)
         self.assertEqual((await self.guest.post("/api/link", json={"code": "123456789012"})).status, 403)
-        r = await self.guest.get("/host/secret?panel")
+        r = await self.guest.get("/host/secret")
         self.assertEqual((r.status, r.url.path), (200, "/panel"))
         self.assertEqual((await self.guest.post("/api/link", json={"code": "000000000000"})).status, 409)
         self.assertFalse(self.tv_file.exists())

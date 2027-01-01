@@ -54,8 +54,8 @@ persona" en 1. Solo pone los videos: no maneja micrófonos ni da puntaje.
 ## Si alguien pone una canción mala
 
 - **Desde la computadora:** "Saltar a la que sigue" en el panel.
-- **Desde tu celular:** en el panel abre "Controlar desde mi celular" y escanea ese QR. No lo compartas: quien lo tenga
-  puede saltar y quitar canciones.
+- **Desde tu celular:** en el panel abre "Controlar desde mi celular" y escanea ese QR. Se abre el mismo panel, y con
+  el enlace "Panel" vuelves a él desde la página de pedir canciones. No lo compartas: quien lo tenga controla todo.
 
 ## Ajustes
 
